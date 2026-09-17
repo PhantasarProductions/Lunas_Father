@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.09.17 IV
+// version: 26.09.17 VII
 // 
 // End License
 Script
@@ -48,6 +48,7 @@ Script
 #use "Script/Use/Link/Map"
 #use "Script/Use/Link/Ach"
 
+Int Rot
 Global Void Cycle()
 	plasma:=Kthura.Obj.Plasma
 	stars :=Kthura.Obj.Stars
@@ -57,9 +58,16 @@ Global Void Cycle()
 		f.y=Player.Y-(Graphics.H div 2)-5
 		f.w=Graphics.W+10
 		f.h=Graphics.H+10
-		f.insx = (Player.X div (i+2))
-		f.insy = (Player.Y div (i+2))
+		f.insx = (Player.X div ((i*2)+2))
+		f.insy = (Player.Y div ((i*2)+2))
 	End
+	Rot = (Rot+1)%360
+	If Kthura.CurrentLayer!="#001" && Kthura.CurrentLayer!="#010"				
+		Kthura.Obj.Obstacle_Prev.Rotate=360-Rot
+	End
+	If Kthura.CurrentLayer!="#010"
+		Kthura.Obj.Obstacle_Next.Rotate=Rot
+	End			
 End
 
 Init
