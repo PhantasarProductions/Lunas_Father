@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.09.17 III
+// version: 26.09.17 IV
 // 
 // End License
 Script
@@ -57,8 +57,8 @@ Global Void Cycle()
 		f.y=Player.Y-(Graphics.H div 2)-5
 		f.w=Graphics.W+10
 		f.h=Graphics.H+10
-		f.insx = (Player.X div i+2)
-		f.insy = (Player.Y div i+2)
+		f.insx = (Player.X div (i+2))
+		f.insy = (Player.Y div (i+2))
 	End
 End
 
