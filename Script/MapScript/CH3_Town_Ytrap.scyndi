@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.09.13
+// version: 26.09.17
 // 
 // End License
 
@@ -127,3 +127,5 @@ Global Void NPC_Heks()
 	Lach.Play()
 	Map.GotoMap("NGP_Dungeon_ShandaDungeon","#001","Start")
 End
+
+#endregion
