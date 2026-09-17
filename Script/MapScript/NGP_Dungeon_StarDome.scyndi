@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.09.17 I
+// version: 26.09.17 III
 // 
 // End License
 Script
@@ -42,6 +42,7 @@ Script
 #use "Libs/SCI/Sys"
 #use "Libs/SCI/Audio"
 #use "Libs/SCI/Kthura"
+#use "Libs/SCI/Graphics"
 #use "Libs/SCI/InterVar"
 
 #use "Script/Use/Link/Map"
@@ -52,8 +53,8 @@ Global Void Cycle()
 	stars :=Kthura.Obj.Stars
 	both  :={[0]=plasma,stars}
 	For i,f in ipairs(both)
-		f.x=Map.CamX-10
-		f.y=Map.CamY-10
+		f.x=Player.X-(Graphics.W div 2)-5
+		f.y=Player.Y-(Graphics.H div 2)-5
 		f.w=Graphics.W+10
 		f.h=Graphics.H+10
 		f.insx = (Player.X div i+2)
@@ -63,5 +64,5 @@ End
 
 Init
 	print "Setting up, the background script"
-	Map.AddPreCycle "Cycle"
+	Map.AddCyclePre "Cycle"
 End	
