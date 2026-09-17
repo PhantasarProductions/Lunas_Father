@@ -1,0 +1,15 @@
+
+Module
+
+#use "Libs/XMath"
+#use "Libs/SCI/Graphics"
+
+PLUA Stars = LoadNewImage("GFX/Textures/Star Dome/Sterretjes.Alpha.png","ARENA_STARS_STARDOME")
+
+
+Void StartCombat()
+End
+
+Void Draw()
+	Stars.Tile(0,0,Graphics.W,Graphics.H,0,100*xmath.sin(os.time(),100*xmath.cos(os.time())
+End
