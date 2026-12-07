@@ -1,8 +1,8 @@
-// License Information:
+// License:
 // **********************************************
 // 
 // src/Scripts/Script/MapScript/CH1_Town_Frendor.scyndi
-// (c) Jeroen Broks, 2023, All Rights Reserved.
+// (c) Jeroen Broks, 2023, 2026, All Rights Reserved.
 // 
 // This file contains material that is related
 // to a storyline that is which is strictly
@@ -24,6 +24,7 @@
 // from it, you can use it under that license.
 // Please check out the other files to find out
 // which license applies.
+// 
 // This file comes 'as-is' and in no possible
 // way the author can be held responsible of
 // any form of damages that may occur due to
@@ -32,8 +33,13 @@
 // 
 // **********************************************
 // 
-// version: 23.11.24
-// End License Information
+// 
+// version: 26.12.07 I
+// 
+// End License
+
+
+
 Script
 
 #use "Libs/SCI/Sys"
@@ -143,4 +149,10 @@ Global Void ZA_After_Training()
 		WM_Unlocked.DoublineBay = true
 		gstring.CampSituation = "04_ToDoubline"
 	End
+End
+
+Global Void NPC_Wand()
+	MapText("WAND")
+	Map.PermaKill("NPC_WAND")
+	MapText("WAND2")
 End
