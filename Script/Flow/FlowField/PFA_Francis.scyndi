@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.09.04
+// version: 26.10.04 III
 // 
 // End License
 
@@ -45,6 +45,7 @@ Module
 #use "Libs/SCI/Audio"
 #use "Libs/SCI/Kthura"
 #use "Libs/SCI/Events"
+#use "Libs/SCI/Graphics"
 #use "Libs/SCI/InterVar"
 
 #use "Script/Flow/FlowField/Field_PersonalAction"
@@ -65,9 +66,10 @@ Bool PFA_Francis_Allow(); return gbool.Allow_Field_Francis; End
 Bool PFA_Francis_Action()
 	AudEx.Play()
 	For otag,dat in pairs(Crystal[Kthura.CurrentLayer])
+		LocExtern DS "Scyndi.Class.Field_DrawScreen"
 		Events.Poll()
 		print("Checking: ",otag,dat.Element,Kthura.HasObj(otag))
-		If Kthura.HasObj(otag)
+		If Kthura.HasObj(otag) && Kthura.Obj[otag].X<Graphics.W+DS.ScrollX && Kthura.Obj[otag].Y<Graphics.H+DS.ScrollY && Kthura.Obj[otag].X+Kthura.Obj[otag].W>=DS.ScrollX && Kthura.Obj[otag].Y+Kthura.Obj[otag].H>=DS.ScrollY
 			Crystal:=Kthura.Obj[otag]
 			If math.abs(Player.X-Crystal.X)<=MaxRadius || math.abs(Player.Y-Crystal.Y)<=MaxRadius || math.abs(Player.X-(Crystal.X+Crystal.W))<=MaxRadius || math.abs(Player.Y-(Crystal.Y+Crystal.H))
 				For X=Player.X-MaxRadius,Player.X+MaxRadius,1
