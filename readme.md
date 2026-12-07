@@ -19,3 +19,5 @@ The BitBucket repository will therefore be far behind on commits and never recei
 
 GitHub was up to now to main repository, but I am currently thinking about moving that to Codeberg, but even if Codeberg will be the main repository, the github repository will still be updated.
 As of June 9, this system came in, so all my repositories on BitBucket have come to a permanent standstill since that date.
+
+Please report bugs, feature requests and pull requests on my [issue tracker on Codeberg](https://codeberg.org/PhantasarProductions/Lunas_Father/issues/)! 
