@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.09.17 VII
+// version: 26.12.07 II
 // 
 // End License
 Script
@@ -62,13 +62,37 @@ Global Void Cycle()
 		f.insy = (Player.Y div ((i*2)+2))
 	End
 	Rot = (Rot+1)%360
-	If Kthura.CurrentLayer!="#001" && Kthura.CurrentLayer!="#010"				
+	If Kthura.CurrentLayer!="#001" && Kthura.CurrentLayer!="#008" && Kthura.CurrentLayer!="#010" 				
 		Kthura.Obj.Obstacle_Prev.Rotate=360-Rot
 	End
 	If Kthura.CurrentLayer!="#010"
 		Kthura.Obj.Obstacle_Next.Rotate=Rot
 	End			
 End
+
+Global Void ZA_Next_8()
+	Map.GoToLayer("#008","Start")
+End
+
+Global Void ZA_Boss()
+	Map.Boss("Boss")
+	Map.Schedule("PS_Boss")
+End
+
+Global Void PS_Boss()
+	gint.LevelCap = gint.LevelCap + (3-gint.skill) + (6-gint.skill)
+	Map.PermaKill("ZA_Boss")
+	Map.PermaKill("Boss")
+End
+
+
+Global Void NPC_Heks()
+	Awarded.ZZ_NEWGAME_PLUS_StarDome = true
+	Lach:=Audio.LoadNew("Audio/wlaugh.mp3","HEKSENLACH")	
+	Lach.Play()	
+	Map.GotoMap("CH4_Town_KnutselStad","BUITEN","From_StarDome")
+End
+
 
 Init
 	print "Setting up, the background script"
