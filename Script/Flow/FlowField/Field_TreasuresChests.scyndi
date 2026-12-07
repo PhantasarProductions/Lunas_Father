@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowField/Field_TreasuresChests.scyndi
 // 
-// 	  Version: 26.08.28 III
+// 	  Version: 26.12.07 II
 // 	
 // 	  Copyright (C) 2023, 2026 Jeroen Petrus Broks
 // 	
@@ -70,6 +70,22 @@ Const Var Buzz   = Audio.Obtain("BUZZ")
 void Load_Treasure_Chests(string mapbundle)
 	TCData = GINIE.Load(sprintf("Kthura/%s/Chests.ini",mapbundle),"MAP_TREASURECHESTS")
 	TCDone = {}
+	If gBool.NEWGAMEPLUS
+		CSay("New Game+ so no NGP chests to remove")
+		Return
+	End
+	CSay("All New Game+ chests should be removed so here goes")
+	Old:=Kthura.CurrentLayer
+	For L in each(TCData.Lists("Lists"))
+		Kthura.CurrentLayer = L
+		For Chest in Each(TCData.List("Lists",L))
+			If Upper(TCData.Value(sprintf("CHEST::%s",Chest),"NEWGAME+ONLY"))=="TRUE"
+				CSayF("Chest \x1b[91m%s\x1b[95m is a New Game + chest and will therefore be removed",Chest)
+				Kthura.Kill(Chest)
+			End
+		End
+	End
+	Kthura.CurrentLayer=Ternary(Old=="",Kthura.CurrentLayer,Old)
 End
 
 Global Void Open_Chest(string objtag)
