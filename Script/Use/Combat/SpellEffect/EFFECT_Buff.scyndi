@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Use/Combat/SpellEffect/EFFECT_Buff.scyndi
 // 
-// 	  Version: 26.09.06 IV
+// 	  Version: 26.12.08
 // 	
 // 	  Copyright (C) 2026 Jeroen Petrus Broks
 // 	
@@ -61,10 +61,10 @@ End
 // will be called once for each target). 'True' denotes the effect was 
 // succesful and 'False' will denote a miss.
 Bool Effect(Executor,Target,String RawParam)
-	Params:=XSplit(RawParam," ")
+	Params:=XSplit(RawParam," ")	
 	String BStat:=Params[0]
 	Int Procent:=lua.tonumber(Params[1]) || 25
-	Int Base:=Target.Char.Stat[BStat].Base
+	Int Base:=Target.Char.Stat[BStat]
 	Int Buff:=math.ceil(math.abs(Base*(Procent*0.01)))
 	If Procent>0 && Buff>Target.Char.XStat[BStat].Buff.Buff
 		Target.Char.XStat[BStat].Buff.Buff = Buff
