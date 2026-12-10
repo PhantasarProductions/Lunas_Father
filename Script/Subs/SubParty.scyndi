@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Subs/SubParty.scyndi
 // 
-// 	  Version: 26.09.11
+// 	  Version: 26.12.10
 // 	
 // 	  Copyright (C) 2023, 2024, 2025, 2026 Jeroen Petrus Broks
 // 	
@@ -261,7 +261,7 @@ int _lvcd = 0
 int _lvalpha = 0
 
 Void ChkLevelUp(int i,Ch)
-	if Ch.Stat.Level<=gint.LevelCap && Ch.Stat.Exp<=0
+	if Ch.Stat.Level<gint.LevelCap && Ch.Stat.Exp<=0
 		Mini.Write(Ch.Data.Name,255,180,0)
 		Mini.WriteLn(" has gained a level!",180,0,255)
 		SetLevel(_Party.Party[i],Ch.Stat.Level+1)
