@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Use/Link/Party.scyndi
 // 
-// 	  Version: 26.08.28 I
+// 	  Version: 26.12.10
 // 	
 // 	  Copyright (C) 2023, 2024, 2026 Jeroen Petrus Broks
 // 	
@@ -153,12 +153,24 @@ Void Recover()
 End
 
 
+
 Var SkillExp(string ch,int idx)
 	plua _ret
 	_Party = Statistician.CreateNew("LUNA_PARTY")
 	_ret = _Party.Char[ch].Points[sprintf("SKILL_EXP_%d",idx)]
 	if _ret.Maximum==0
-		_ret.Maximum=100^gint.skill
+		//_ret.Maximum=100^gint.skill
+		switch gint.skill
+			case 1
+				_ret.Maximum = 750
+			case 2
+				_ret.Maximum = 1000
+			case 3
+				_ret.Maximum = 5000
+			default
+				// Should NEVER happen
+				_ret.Maximum = 1000000000
+		end
 	end
 	return _ret
 end
