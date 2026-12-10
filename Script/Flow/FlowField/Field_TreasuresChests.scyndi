@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowField/Field_TreasuresChests.scyndi
 // 
-// 	  Version: 26.12.07 II
+// 	  Version: 26.12.10
 // 	
 // 	  Copyright (C) 2023, 2026 Jeroen Petrus Broks
 // 	
@@ -84,7 +84,8 @@ void Load_Treasure_Chests(string mapbundle)
 				Kthura.Kill(Chest)
 			End
 		End
-	End
+	End	
+	if Old=="" && Kthura.CurrentLayer==""; Return; End
 	Kthura.CurrentLayer=Ternary(Old=="",Kthura.CurrentLayer,Old)
 End
 
