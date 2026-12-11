@@ -72,7 +72,7 @@ ReadOnly Void Action3(); End
 ReadOnly String Caption4 = "Killer Extraction"
 Bool Allow4(); Return gbool.FORTHFORCE_Francis; End
 Void Action4()
-	plua a = new Action("Luna","HERO_FRANCIS_FORCE_SHARE",{["RemoveFP"]=100})
+	plua a = new Action("Luna","HERO_FRANCIS_FORCE_KILLEREXTRACTION",{["RemoveFP"]=100})
 	Lua.Scyndi.Globals.PlayerSelectTarget("Francis",A)
 End
 
