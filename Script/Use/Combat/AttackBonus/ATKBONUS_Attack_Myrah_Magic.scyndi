@@ -1,8 +1,8 @@
-// License Information:
+// License:
 // **********************************************
 // 
 // src/Scripts/Script/Use/Combat/AttackBonus/ATKBONUS_Attack_Myrah_Magic.scyndi
-// (c) Jeroen Broks, 2023, All Rights Reserved.
+// (c) Jeroen Broks, 2023, 2026, All Rights Reserved.
 // 
 // This file contains material that is related
 // to a storyline that is which is strictly
@@ -24,6 +24,7 @@
 // from it, you can use it under that license.
 // Please check out the other files to find out
 // which license applies.
+// 
 // This file comes 'as-is' and in no possible
 // way the author can be held responsible of
 // any form of damages that may occur due to
@@ -32,8 +33,11 @@
 // 
 // **********************************************
 // 
-// version: 23.12.27
-// End License Information
+// 
+// version: 26.12.12 I
+// 
+// End License
+
 Module
 
 #use "libs/sci/sys"
@@ -51,7 +55,7 @@ Int AtkBonus(executor,target,act)
 		int factor
 		switch gint.skill
 			case 1
-				factor = math.max(1,i)
+				factor = math.max(1,math.floor(i*1.6))
 			case 2
 				factor = math.ceil(d*3.9)
 			case 3
