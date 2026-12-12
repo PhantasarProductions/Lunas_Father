@@ -272,6 +272,7 @@ module
 	Void RencLoader(string mapbundle)
 		plua flayer;flayer = sprintf("Kthura/%s/Layers.ini",mapbundle)
 		plua frenc; frenc  = sprintf("Kthura/%s/Renc.ini", mapbundle)
+		RencOn=True
 		If JCR6.EntryExists(flayer)
 			__LayData = GINIE.Load(flayer,"KTHURA_LAYER")
 		Else
