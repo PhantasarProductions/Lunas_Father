@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowField/Field_TreasuresChests.scyndi
 // 
-// 	  Version: 26.12.10
+// 	  Version: 26.12.11 III
 // 	
 // 	  Copyright (C) 2023, 2026 Jeroen Petrus Broks
 // 	
@@ -76,16 +76,23 @@ void Load_Treasure_Chests(string mapbundle)
 	End
 	CSay("All New Game+ chests should be removed so here goes")
 	Old:=Kthura.CurrentLayer
+	CSayF("Push old: %s",Old)
 	For L in each(TCData.Lists("Lists"))
-		Kthura.CurrentLayer = L
-		For Chest in Each(TCData.List("Lists",L))
-			If Upper(TCData.Value(sprintf("CHEST::%s",Chest),"NEWGAME+ONLY"))=="TRUE"
-				CSayF("Chest \x1b[91m%s\x1b[95m is a New Game + chest and will therefore be removed",Chest)
-				Kthura.Kill(Chest)
+		If !Kthura.HasLayer(L)
+			printf("\x1b[91mERROR>\x1b[95m\x07Layer \"%s\" in treasure chest data, but it doesn't exist!\n",L)
+		Else
+			Kthura.CurrentLayer = L
+			For Chest in Each(TCData.List("Lists",L))
+				If Upper(TCData.Value(sprintf("CHEST::%s",Chest),"NEWGAME+ONLY"))=="TRUE"
+					CSayF("Chest \x1b[91m%s\x1b[95m is a New Game + chest and will therefore be removed",Chest)
+					Kthura.Kill(Chest)
+				End
 			End
 		End
 	End	
+	Old = Ternary(Kthura.HasLayer(Old),Old,"")
 	if Old=="" && Kthura.CurrentLayer==""; Return; End
+	CSayF("Backlayer: %s",Old)
 	Kthura.CurrentLayer=Ternary(Old=="",Kthura.CurrentLayer,Old)
 End
 
