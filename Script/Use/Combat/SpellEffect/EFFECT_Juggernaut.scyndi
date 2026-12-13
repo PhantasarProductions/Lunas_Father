@@ -1,0 +1,76 @@
+// License:
+// **********************************************
+// 
+// src/Scripts/Script/Use/Combat/SpellEffect/EFFECT_Juggernaut.scyndi
+// (c) Jeroen Broks, 2023, 2026, All Rights Reserved.
+// 
+// This file contains material that is related
+// to a storyline that is which is strictly
+// copyrighted to Jeroen Broks.
+// 
+// This file may only be used in an unmodified
+// form with an unmodified version of the
+// software this file belongs to.
+// 
+// You may use this file for your study to see
+// how I solved certain things in the creation
+// of this project to see if you find valuable
+// leads for the creation of your own.
+// 
+// Mostly this file comes along with a project
+// that is for most part released under an
+// open source license and that means that if
+// you use that code with this file removed
+// from it, you can use it under that license.
+// Please check out the other files to find out
+// which license applies.
+// 
+// This file comes 'as-is' and in no possible
+// way the author can be held responsible of
+// any form of damages that may occur due to
+// the usage of this file
+// 
+// 
+// **********************************************
+// 
+// 
+// version: 26.12.12 VI
+// 
+// End License
+
+
+Module
+
+#use "Libs/SCI/InterVar"
+
+#accept CharMsg
+
+
+
+plua factor = { [1]=0.75, [2]=0.85, [3]=0.95 }
+
+Void WideEffect(Executor,Targets,String Param)
+End
+
+
+Bool Effect(Executor,Target,String Param)
+		int Atk := math.ceil(Target.HPMax * factor[gint.skill] )	
+		int modifier := math.floor(Atk*Target.NResistance(Param))
+		Atk = Atk - Modifier
+		//If Atk>0
+			If Target.Guarding && Atk>0
+				Atk = math.max(1, Atk div 2)
+			End
+			if Target.Resistance(Param)==100
+				CharMsg.Put(Target,"Immune",255,180,0)
+			elseif Target.Resistance(Param)>0
+				CharMsg.Put(Target,Atk,255,180,0)
+			elseif Target.Resistance(Param)==0
+				CharMsg.Put(Target,Atk,255,255,255)
+			else
+				CharMsg.Put(Target,Atk,255,0,0)
+			End
+		//End
+		Target.HP -= Atk
+	Return True
+End
