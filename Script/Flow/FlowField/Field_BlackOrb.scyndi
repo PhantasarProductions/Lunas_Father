@@ -64,7 +64,7 @@ Global Void GetBlackOrb(string T)
 		CombatData.Arena    = "Juggernaut"
 		CombatData.Lose     = "GameOver"
 		CombatData.Music    = "Music/Boss/Special/Juggernaut.mp3"
-		CombatData.NewEmemy = "Juggernaut"
+		CombatData.NewEnemy = "UltraBoss/Juggernaut"
 		Combat.Start()		
 	End
 End
