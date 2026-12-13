@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Subs/SubParty.scyndi
 // 
-// 	  Version: 26.12.10
+// 	  Version: 26.12.13
 // 	
 // 	  Copyright (C) 2023, 2024, 2025, 2026 Jeroen Petrus Broks
 // 	
@@ -260,6 +260,8 @@ int _Deg = os.time()
 int _lvcd = 0
 int _lvalpha = 0
 
+plua skilluponlevel = { [1]=25, [2]=10, [3]=1 }
+
 Void ChkLevelUp(int i,Ch)
 	if Ch.Stat.Level<gint.LevelCap && Ch.Stat.Exp<=0
 		Mini.Write(Ch.Data.Name,255,180,0)
@@ -269,7 +271,8 @@ Void ChkLevelUp(int i,Ch)
 		_LvAlpha=255
 		_LvCD=255
 		For j=1,2 
-			Lua.Scyndi.Globals.CharSkillExpUp(_Party.Party[i],j,(Ch.Stat.Level*(10^(4-gint.skill))))
+			//Lua.Scyndi.Globals.CharSkillExpUp(_Party.Party[i],j,(Ch.Stat.Level*(10^(4-gint.skill))))
+			Lua.Scyndi.Globals.CharSkillExpUp(_Party.Party[i],j,(Ch.Stat.Level*skilluponlevel[gint.skill]))
 		End
 	End
 End
