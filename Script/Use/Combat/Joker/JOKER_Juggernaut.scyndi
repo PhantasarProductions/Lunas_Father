@@ -53,5 +53,5 @@ Void JAct(Ch)
 		case 3;  gint.Juggernaut_HPMin = math.max(0,gint.Juggernaut_HPMin- 5)
 		default; gint.Juggernaut_HPMin = math.max(0,gint.Juggernaut_HPMin-1)
 	End
-	CSayF("Juggernaut's minumum HP is now %3d%%    (%7d/%7d)",gint.Juggernaut_HPMin,Fighter.ByTag.FOE_1.Char.Points.HP.Minimum,Fighter.ByTag.FOE_1.Char.Points.HP.Maximum)
+	CSayF("Juggernaut's minumum HP is now %3d%%    (%7d/%7d)",gint.Juggernaut_HPMin,Fighter.ByTag.FOE_000.Char.Points.HP.Minimum,Fighter.ByTag.FOE_000.Char.Points.HP.Maximum)
 End
