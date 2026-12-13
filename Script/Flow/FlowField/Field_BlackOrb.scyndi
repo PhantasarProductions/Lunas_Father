@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.12.13 II
+// version: 26.12.13 IV
 // 
 // End License
 
@@ -63,7 +63,7 @@ Global Void GetBlackOrb(string T)
 		Combat.Boss("Ultimate Destroyer Of Everything","Juggernaut",100,0,127)
 		CombatData.Arena    = "Juggernaut"
 		CombatData.Lose     = "GameOver"
-		CombatData.Music    = "Music/Boss/Special/Juggernaut.mp3"
+		CombatData.Music    = "Music/Combat/Boss/Special/Juggernaut.mp3"
 		CombatData.NewEnemy = "UltraBoss/Juggernaut"
 		Combat.Start()		
 	End
