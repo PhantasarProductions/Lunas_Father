@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.12.13 II
+// version: 26.12.13 IV
 // 
 // End License
 
@@ -51,7 +51,7 @@ Void StartCombat()
 End
 
 Void Draw()
-	JugHP:=Fighter.ByTag.FOE_1.Char.Points.HP
-	JugHP.Minimum = math.floor(JugHP.Maxim * (gint.Juggernaut_HPMin / 100) )  
+	JugHP:=Fighter.ByTag.FOE_000.Char.Points.HP
+	JugHP.Minimum = math.floor(JugHP.Maximum * (gint.Juggernaut_HPMin / 100) )  
 	Cls()
 End
