@@ -70,7 +70,8 @@ String StartEvent = ""
 Var LastFoe = Nil
 Var Enemies
 Int Music_DontPush = 0
-
+	
+	
 Set String NewEnemy
 	int X; X = ((Len(Enemies) div 3) * 100) + ((Len(Enemies) % 3) * 5) + 64
 	int Y; Y = ((Len(Enemies) % 3) * 64) + (Graphics.Height div 2)
