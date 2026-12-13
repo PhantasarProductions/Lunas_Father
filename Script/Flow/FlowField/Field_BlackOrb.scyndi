@@ -46,6 +46,7 @@ Module
 
 #use "Script/Use/Link/Map"
 #use "Script/Use/Link/Mini"
+#use "Script/Use/Link/Combats"
 
 ReadOnly Var AudioOrb = Audio.Obtain("BLACK_ORB")
 
@@ -57,6 +58,13 @@ Global Void GetBlackOrb(string T)
 	Map.PermaKill(T)
 	// TO DO: Superboss: Juggernaut
 	If gint.BlackOrbs>=250
-		Lua.error("250 black orbs, but Juggernaut has not yet been implemented.\nThis error is a safety precaution!")
+		Player.StopMoving()
+		Player.StopWalking()
+		Combat.Boss("Ultimate Destroyer Of Everything","Juggernaut",100,0,127)
+		CombatData.Arena    = "Juggernaut"
+		CombatData.Lose     = "GameOver"
+		CombatData.Music    = "Music/Boss/Special/Juggernaut.mp3"
+		CombatData.NewEmemy = "Juggernaut"
+		CombatData.Start()		
 	End
 End
