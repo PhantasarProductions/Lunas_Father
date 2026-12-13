@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.12.13
+// version: 26.12.13 II
 // 
 // End License
 
@@ -46,7 +46,7 @@ Module
 #accept Fighter
 
 Void JAct(Ch)
-	JugHP:=Fighter.ByTag.FOE_1.Char.Points.HP
+	JugHP:=Fighter.ByTag.FOE_000.Char.Points.HP
 	Switch gint.skill
 		case 1;  gint.Juggernaut_HPMin = math.max(0,gint.Juggernaut_HPMin-20)
 		case 2;  gint.Juggernaut_HPMin = math.max(0,gint.Juggernaut_HPMin-10)
