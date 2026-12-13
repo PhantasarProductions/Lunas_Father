@@ -134,8 +134,9 @@ Bool Effect_Attack(executor,target,act)
 		CharMsg.Put(Target,"Death",255,0,0)
 	Else
 		int modifier; modifier = math.floor(Atk*Target.NResistance(Act.Act.AtkElement))
+		IA:=Atk
 		Atk = Atk - Modifier
-		If Atk>0
+		If IA>0
 			If Target.Guarding && Atk>0
 				Atk = math.max(1, Atk div 2)
 			End
