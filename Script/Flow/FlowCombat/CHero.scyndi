@@ -144,7 +144,7 @@ Class Hero
 	Get Int MaxHP
 		Return Char.Points.HP.Maximum
 	End
-	Get Int HPMaxs
+	Get Int HPMax
 		Return Char.Points.HP.Maximum
 	End
 	
