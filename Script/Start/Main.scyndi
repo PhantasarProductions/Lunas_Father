@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Start/Main.scyndi
 // 
-// 	  Version: 26.10.01
+// 	  Version: 26.12.15
 // 	
 // 	  Copyright (C) 2023, 2024, 2026 Jeroen Petrus Broks
 // 	
@@ -45,6 +45,8 @@
 
 Script
 
+#macro ___ALPHA___ true
+
 #use "Libs/SCI/Sys"
 #use "Libs/SCI/Events"
 #use "Libs/SCI/Graphics"
@@ -61,6 +63,9 @@ Script
 Var CFG
 
 Init
+	If ___ALPHA___
+		Events.Annoy("NOTICE!\n\nThis game is still in alpha!\n\nFeel free to play the game.\nIt should be playable from start to finish.\nDo expect some bugs or features not yet fully implemented!\n\nThe link to my bug tracker is present, so feel free to report stuff!\n\nHave fun\n\n-- Jeroen P. Broks!")
+	End
 	// Take note of debug situation!
 	CSaySetConfig("ALLOW","ALWAYS")
 	// Global config
