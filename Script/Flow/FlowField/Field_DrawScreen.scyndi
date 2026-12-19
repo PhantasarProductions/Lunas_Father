@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowField/Field_DrawScreen.scyndi
 // 
-// 	  Version: 26.09.10
+// 	  Version: 26.12.19 IV
 // 	
 // 	  Copyright (C) 2023, 2024, 2026 Jeroen Petrus Broks
 // 	
@@ -193,36 +193,41 @@ End
 int fSy
 int fSx2 = 0
 
-void FSC(string Fld,string value,cnd)
+void FSC(string Fld,string value,cnd,R,G,B)
 	if cnd
 		plua sFld
 		sFld = sprintf("%s:",Fld)
 		SetColor(255,255,255,255)
 		MiniFnt.Text(sFld,FsX2,fSY,1)
 		fSx2 = math.max(fSx2,2+MiniFnt.Width(sFld))
-		SetColor(255,180,0,255)
+		_R:=R||255
+		Lua.assert(Lua.type(_R)=="number",sprintf("Bad red value: %s %s(%s) (%s)",Lua.type(_R),_R,R,fld)) // Debug
+		SetColor(_R,G||180,B||0,255)
 		MiniFnt.Text(value,fSx2,fSY)
 		//Print(fSx2,fSy,fld,sfld,value)
 		fSy = fSy - 20		
 	end
 end
 
-Void FSD(String Fld,String Value)
-	FSC(Fld,Value,true)
+Void FSD(String Fld,String Value,R,G,B)
+	FSC(Fld,Value,true,R,G,B)
 End
-			
+
+plua SkCol = { [1]={["R"]=180,["G"]=255,["B"]=0}, [2]={["R"]=255,["G"]=180,["B"]=0}, [3]={["R"]=255,["G"]=100,["B"]=130} }
+
 Void FieldStats()
 	LocExtern LayerTitle "Scyndi.Class.Field_Renc.LayerTitle"
 	fSY=Graphics.Height-185
 	FSC(Rosetta.GetStr("FieldStats","Cash"),Rosetta.GetStr("FieldStats","1shilder"),gint.cash==1)
 	FSC(Rosetta.GetStr("FieldStats","Cash"),sprintf(Rosetta.GetStr("FieldStats","moreshilders"),gint.cash),gint.cash>1)
-	FSD(Rosetta.GetStr("FieldStats","LevelCap"),Lua.tostring(gint.LevelCap),gint.LevelCap>0)
+	FSC(Rosetta.GetStr("FieldStats","LevelCap"),Lua.tostring(gint.LevelCap),gint.LevelCap>0)
 	FSC(Rosetta.GetStr("FieldStats","BlackOrbs"),Lua.tostring(gint.BlackOrbs),gint.BlackOrbs>0)
 	//FSD(Rosetta.GetStr("FieldStats","REnc"),Lua.Scyndi.Class.Field_Renc.rOnOff,Map.AllowEncOff)
 	FSC(Rosetta.GetStr("FieldStats","Area"),Kthura.CurrentLayer,Left(Kthura.CurrentLayer,1,1)=="#" && LayerTitle=="")
 	FSC(Rosetta.GetStr("FieldStats","Area"),LayerTitle,Left(Kthura.CurrentLayer,1,1)!="#" && LayerTitle!="")
 	FSC(Rosetta.GetStr("FieldStats","Area"),sprintf("%s - %s",Kthura.CurrentLayer,LayerTitle),Left(Kthura.CurrentLayer,1,1)=="#" && LayerTitle!="")
 	FSD(Rosetta.GetStr("FieldStats","Location"),Map.Title)
+	FSD(Rosetta.GetStr("FieldStats","Difficulty"),Ternary(gint.Skill>=1 && gint.skill<=3,Rosetta.GetStr("FieldStats",sprintf("Diff%d",gint.skill)),"ERROR"),SkCol[gint.Skill].R,SkCol[gint.Skill].G,SkCol[gint.Skill].B)
 	FSD(Rosetta.GetStr("FieldStats","Time"),GameTime.FShow)
 	If gbool.NewGamePlus
 		SetColorHSV((os.time() div 3) % 360,1,1)
