@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowField/Field_RandomTreasures.scyndi
 // 
-// 	  Version: 26.09.03
+// 	  Version: 26.12.21
 // 	
 // 	  Copyright (C) 2023, 2026 Jeroen Petrus Broks
 // 	
@@ -131,6 +131,7 @@ Void AlchemyTreasure()
 	itag = sprintf("INGREDIENT_MANAMENT_%s_TIER_%d",choosefrom[m],tier)
 	if !iaa[itag].Give()
 		CSayF("Failed to give %s, so giving money in stead!",itag)
+		MoneyTreasure()
 		Return
 	End
 	Mini.Write("Found: ",180,0,255)
