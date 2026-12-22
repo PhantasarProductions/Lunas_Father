@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowCombat/Effect.scyndi
 // 
-// 	  Version: 26.12.13
+// 	  Version: 26.12.22
 // 	
 // 	  Copyright (C) 2023, 2024, 2025, 2026 Jeroen Petrus Broks
 // 	
@@ -55,6 +55,8 @@ Module
 #use "Script/Flow/FlowCombat/CharMsg"
 #use "Script/Flow/FlowCombat/Status_Change_Manager"
 
+Bool Jack_The_Ripper
+
 Bool Effect_Hit(executor,target,act)
 	If !Act.Act.Accuracy_Check; return true; End
 	Int Accuracy = Dice.D20
@@ -101,7 +103,7 @@ Bool Effect_Attack(executor,target,act)
 				Default
 					CSayF("No exp gain with defense stat: %s",Act.Act.AtkStatDef)
 			End
-		End
+s		End
 	End
 	
 	// Plus
@@ -178,6 +180,11 @@ Bool Effect_Attack(executor,target,act)
 	// Substract Damage From Target's HP
 	Target.HP = Target.HP - Atk
 	
+	If Jack_The_Ripper && Target.Team=="Foe"
+		Target.HP = 0
+		CharMsg.Put(Target,"Jack The Ripper",180,0,255)
+	End	
+	
 	// If this is a killer blow, are there any kill scripts?
 	If Target.HP<=0
 		if Act.Act.Kill_Script!=""
@@ -235,7 +242,7 @@ End
 Bool Effect_CauseAilment(Executor,Target,Act)
 	Bool Hit = False
 	For ail In Each(Ailments)
-		//CSayF("Target: %s; Status ailmeint: %s; Value: %s",Target.Tag,ail,Target.StatusChanges["Ailment_"..ail])
+		//CSayF("Target: %s; Status ailment: %s; Value: %s",Target.Tag,ail,Target.StatusChanges["Ailment_"..ail])
 		If (!Target.StatusChanges["Ailment_"..ail])
 			int roll = dice.d100
 			bool inflict; inflict = ( Act.Act["Cause"..ail] && roll>=Target.StatusResistance(ail) )
@@ -250,7 +257,7 @@ End
 Bool Effect_CureAilment(Executor,Target,Act)
 	Bool Hit = False
 	For ail In Each(Ailments)
-		//CSayF("Target: %s; Status ailmeint: %s; Value: %s",Target.Tag,ail,Target.StatusChanges["Ailment_"..ail])
+		//CSayF("Target: %s; Status ailment: %s; Value: %s",Target.Tag,ail,Target.StatusChanges["Ailment_"..ail])
 		If (Target.StatusChanges["Ailment_"..ail]) && Act.Act["Cure"..ail]
 			Target.StatusChanges["Ailment_"..ail] = False
 			CharMsg.Put(Target,sprintf("Cure %s",ail),180,255,0);
