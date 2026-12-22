@@ -126,10 +126,19 @@ Global Void CMBT_DEBUG_ShowDefeated()
 	printf("\x1b[37mShow defeated is now \x1b[35m%s\x1b[0m\n",ShowDefeated)
 end
 
+Global Void CMBT_DEBUG_JACKTHERIPPER()
+	locExtern Jack "Scyndi.Class.Effect.Jack_The_Ripper"
+	Jack = !Jack
+	printf("\x1b[37mJack the ripper mode: %s\x1b[37m\n",Ternary(Jack,"\x1b[93mON","\x1b[91mOFF"))s
+End	
+
 Init
 	Sys.ConsoleLocal("DIAMONDS","CMBT_DEBUG_DIAMONDS")
 	Sys.ConsoleLocal("HP","CMBT_DEBUG_HP")
 	Sys.ConsoleLocal("SETSTATUS","CMBT_DEBUG_SETSTATUS")
 	Sys.ConsoleLocal("GETSTATUS","CMBT_DEBUG_STATUS")
 	Sys.ConsoleLocal("SHOWDEFEATED","CMBT_DEBUG_ShowDefeated")
+	Sys.ConsoleLocal("JACK","CMBT_DEBUG_JACKTHERIPPER"
+	Sys.ConsoleLocal("JACKTHERIPPER","CMBT_DEBUG_JACKTHERIPPER")
+	Sys.ConsoleLocal("RIPPER","CMBT_DEBUG_JACKTHERIPPER")
 End
