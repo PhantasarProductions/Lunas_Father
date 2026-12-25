@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowCombat/Effect.scyndi
 // 
-// 	  Version: 26.12.22
+// 	  Version: 26.12.23
 // 	
 // 	  Copyright (C) 2023, 2024, 2025, 2026 Jeroen Petrus Broks
 // 	
@@ -103,7 +103,7 @@ Bool Effect_Attack(executor,target,act)
 				Default
 					CSayF("No exp gain with defense stat: %s",Act.Act.AtkStatDef)
 			End
-s		End
+		End
 	End
 	
 	// Plus
