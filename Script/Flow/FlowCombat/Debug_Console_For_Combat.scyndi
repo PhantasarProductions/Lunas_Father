@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowCombat/Debug_Console_For_Combat.scyndi
 // 
-// 	  Version: 26.12.25
+// 	  Version: 26.12.25 III
 // 	
 // 	  Copyright (C) 2023, 2026 Jeroen Petrus Broks
 // 	
@@ -85,6 +85,14 @@ Global Void CMBT_DEBUG_HP()
 	End
 End
 
+Global Void CMBT_DEBUG_FILL()
+	f:=Lua.Scyndi.Class.Fighter
+	For ft,fd in spairs(f.Team.Hero)
+		fd.FP=fd.FPMax
+		printf("FP full: %s\n",ft)
+	End
+End	
+
 Global Void CMBT_DEBUG_STATUS()
 	plua f;f=Lua.Scyndi.Class.Fighter
 	For t,tl in pairs(f.Team)
@@ -143,4 +151,5 @@ Init
 	Sys.ConsoleLocal("JACK","CMBT_DEBUG_JACKTHERIPPER")
 	Sys.ConsoleLocal("JACKTHERIPPER","CMBT_DEBUG_JACKTHERIPPER")
 	Sys.ConsoleLocal("RIPPER","CMBT_DEBUG_JACKTHERIPPER")
+	Sys.ConsoleLocal("FILL","CMBT_DEBUG_FILL")
 End
