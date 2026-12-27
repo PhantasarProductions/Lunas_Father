@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowCombat/CHero.scyndi
 // 
-// 	  Version: 26.12.14 I
+// 	  Version: 26.12.25
 // 	
 // 	  Copyright (C) 2023, 2024, 2025, 2026 Jeroen Petrus Broks
 // 	
@@ -155,6 +155,9 @@ Class Hero
 		Char.Points.FP.Have = Value
 	End
 	Get Int MaxFP
+		Return Char.Points.FP.Maximum
+	End
+	Get Int FPMax
 		Return Char.Points.FP.Maximum
 	End
 	
