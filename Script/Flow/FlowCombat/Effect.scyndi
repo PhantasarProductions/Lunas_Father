@@ -1,7 +1,7 @@
 // License:
 // 	  src/Scripts/Script/Flow/FlowCombat/Effect.scyndi
 // 
-// 	  Version: 26.12.23
+// 	  Version: 26.12.26
 // 	
 // 	  Copyright (C) 2023, 2024, 2025, 2026 Jeroen Petrus Broks
 // 	
@@ -142,7 +142,9 @@ Bool Effect_Attack(executor,target,act)
 			If Target.Guarding && Atk>0
 				Atk = math.max(1, Atk div 2)
 			End
-			if Target.Resistance(Act.Act.AtkElement)==100
+			If Atk<0
+				CharMsg.Put(Target,math.abs(Atk),0,255,0)
+			elif Target.Resistance(Act.Act.AtkElement)==100
 				CharMsg.Put(Target,"Immune",255,180,0)
 			elseif Target.Resistance(Act.Act.AtkElement)>0
 				CharMsg.Put(Target,Atk,255,180,0)
