@@ -2,7 +2,7 @@
 // **********************************************
 // 
 // src/Scripts/Script/Use/Combat/Joker/JOKER_DiamondBurn.scyndi
-// (c) Jeroen Broks, 2024, 2025, All Rights Reserved.
+// (c) Jeroen Broks, 2024, 2025, 2026, All Rights Reserved.
 // 
 // This file contains material that is related
 // to a storyline that is which is strictly
@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 25.09.28
+// version: 26.12.30
 // 
 // End License
 
@@ -56,7 +56,7 @@ Void JAct(Ch)
 		if Fighter.ByTag[dd.FighterTag]
 			plua f;f = t[Fighter.ByTag[dd.FighterTag].Team]
 			f[dd.FighterTag] = (f[dd.FighterTag] || 0)+1
-		Else
+		ElIf dd.FighterTag!=""
 			CSayF("%09d: Nothing on tag '%s'\n",di,dd.FighterTag)
 		End
 	End
