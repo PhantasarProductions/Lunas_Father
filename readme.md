@@ -5,8 +5,17 @@ WORK IN PROGRESS!
 - [Live Devlog](https://tricky1975.github.io/DevLogs/LunaFather/Luna_DevLog_Page_1.html)
 - [Itch.io Page](https://phantasar-productions.itch.io/lunas-father)
 
-More info will be posted here, once it's available!
+Myrah and Francis, two girls who have been friends for as long as they can remember find a girl trapped in a crystal. When she's released, at appears that all she remembers is that her name is Luna and that she must confront her father.
+Travel along with these girls in this classic RPG game.
 
+## Features
+- Quick mouse controlled interface
+- Turn based combat
+- All female party (in case that matters to you)
+- Game playable in both English and Dutch
+- Three difficulty settings. Use them with care as this system is sophisticated and that's also the reason you can only choose your difficulty setting at the start of the game.
+- The number of different savegames you can make is not infinite, but likely more than you'll ever need.
+- A New Game+ feature with quicker experiences and 4 extra dungeons the regular game doesn't have.
 
 
 # Repository notice
