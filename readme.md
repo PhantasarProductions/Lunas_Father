@@ -10,6 +10,7 @@ More info will be posted here, once it's available!
 
 
 # Repository notice
+(This section will soon be removed. Take a look at the new "Repository" section below)
 This game's main repository is on [Codeberg](https://codeberg.org/PhantasarProductions/Lunas_Father) now
 The [Github](https://github.com/PhantasarProductions/Lunas_Father) repository is the secondary repository. Still being maintained and updated, but not as frequently so it may be a few commits behind on CodeBerg.
 Please note the two repositories are clones of each other, so the commits are the same, it's just that CodeBerg is pushed more often.
@@ -21,3 +22,11 @@ GitHub was up to now to main repository, but I am currently thinking about movin
 As of June 9, this system came in, so all my repositories on BitBucket have come to a permanent standstill since that date.
 
 Please report bugs, feature requests and pull requests on my [issue tracker on Codeberg](https://codeberg.org/PhantasarProductions/Lunas_Father/issues/)! 
+
+
+# Repository
+Site | Status | Link | Notes
+---|---|---|---
+Codeberg | Primary | [Link](https://codeberg.org/PhantasarProductions/Lunas_Father) | This is also where [the issue tracker is](https://codeberg.org/PhantasarProductions/Lunas_Father/issues/)
+GitHub | Secondary | [Link](https://github.com/PhantasarProductions/Lunas_Father) |
+BitBucket | Out of use | N/A | This repository has been taken out of use, and will no longer be updated
