@@ -1,8 +1,8 @@
-// License Information:
+// License:
 // **********************************************
 // 
 // src/Scripts/Script/Use/Combat/SpellEffect/EFFECT_Share.scyndi
-// (c) Jeroen Broks, 2023, All Rights Reserved.
+// (c) Jeroen Broks, 2023, 2026, All Rights Reserved.
 // 
 // This file contains material that is related
 // to a storyline that is which is strictly
@@ -24,6 +24,7 @@
 // from it, you can use it under that license.
 // Please check out the other files to find out
 // which license applies.
+// 
 // This file comes 'as-is' and in no possible
 // way the author can be held responsible of
 // any form of damages that may occur due to
@@ -32,12 +33,15 @@
 // 
 // **********************************************
 // 
-// version: 23.12.22
-// End License Information
+// 
+// version: 26.12.30 II
+// 
+// End License
 
 
 Module
 
+#use "Libs/SCI/Sys"
 #use "Libs/SCI/InterVar"
 
 #use "Script/Use/Link/Party"
@@ -53,8 +57,10 @@ Bool Effect(Executor,Target,String Param)
 		plua ChTag; ChTag=Party.Char(i)
 		Plua Ch; Ch=Party.GetChar(ChTag)
 		If ChTag=="Francis" 
-			Ch.Points.FP.Have = Ch.Points.FP.Have - 50
+			//Ch.Points.FP.Have = Ch.Points.FP.Have - 50
+			CSayF("%d:Francis shares her FP",i)
 		Else
+			CSayF("%d:%s receives 25 FP from Francis",i,ChTag)
 			Ch.Points.FP.Have = Ch.Points.FP.Have + 25
 		End		
 	End

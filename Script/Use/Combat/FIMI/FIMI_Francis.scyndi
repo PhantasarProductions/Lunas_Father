@@ -34,7 +34,7 @@
 // **********************************************
 // 
 // 
-// version: 26.12.11
+// version: 26.12.30
 // 
 // End License
 
@@ -60,7 +60,7 @@ End
 ReadOnly String Caption2 = "Share"
 ReadOnly Bool Allow2(); Return Party.FrontSize==3; End
 ReadOnly Void Action2()
-	plua a = new Action("Luna","HERO_FRANCIS_FORCE_SHARE",{["RemoveFP"]=25})
+	plua a = new Action("Luna","HERO_FRANCIS_FORCE_SHARE",{["RemoveFP"]=50})
 	a.Targets=NewArray(Lua.Scyndi.Class.Fighter.ByTag.Francis)
 	Lua.Scyndi.Globals.Execute("Francis",a)
 End
